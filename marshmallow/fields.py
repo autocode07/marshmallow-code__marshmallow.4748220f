@@ -352,8 +352,7 @@ class Nested(Field):
             schema._update_fields(obj=nested_obj, many=self.many)
             self.__updated_fields = True
         try:
-            ret = schema.dump(nested_obj, many=self.many,
-                    update_fields=not self.__updated_fields).data
+            pass
         except TypeError as err:
             raise TypeError('Could not marshal nested object due to error:\n"{0}"\n'
                             'If the nested object is a collection, you need to set '
