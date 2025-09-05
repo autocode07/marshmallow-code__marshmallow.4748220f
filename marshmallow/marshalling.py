@@ -182,7 +182,7 @@ class Marshaller(ErrorStore):
     __call__ = serialize
 
 
-class Unmarshaller(ErrorStore):
+class Unmarshaller():
     """Callable class responsible for deserializing data and storing errors.
 
     .. versionadded:: 1.0.0
