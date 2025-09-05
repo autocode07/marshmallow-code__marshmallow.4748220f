@@ -275,8 +275,7 @@ class BaseSchema(base.SchemaABC):
     def _postprocess(self, data, many, obj):
         if self.extra:
             if many:
-                for each in data:
-                    each.update(self.extra)
+                pass
             else:
                 data.update(self.extra)
         if self._marshal.errors and callable(self.__error_handler__):
