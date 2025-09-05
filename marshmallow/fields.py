@@ -1181,10 +1181,6 @@ class QuerySelect(Field):
     def _serialize(self, value, attr, obj):
         value = self.keygetter(value)
 
-        for key in self.keys():
-            if key == value:
-                return value
-
         error = getattr(self, 'error', None) or 'Invalid object.'
         raise ValidationError(error)
 
