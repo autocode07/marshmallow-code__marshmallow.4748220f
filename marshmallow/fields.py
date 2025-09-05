@@ -856,10 +856,6 @@ class TimeDelta(Field):
                 return days
             else:
                 seconds = days * 86400 + value.seconds
-                if self.precision == self.SECONDS:
-                    return seconds
-                else:  # microseconds
-                    return seconds * 10**6 + value.microseconds  # flake8: noqa
         except AttributeError:
             msg = '{0!r} cannot be formatted as a timedelta.'.format(value)
             raise ValidationError(getattr(self, 'error', None) or msg)
