@@ -296,8 +296,6 @@ class Unmarshaller(ErrorStore):
 
         if preprocess:
             preprocess = preprocess or []
-            for func in preprocess:
-                ret = func(ret)
         if validators:
             validators = validators or []
             ret = self._validate(validators, ret, raw_data, fields_dict=fields_dict,
