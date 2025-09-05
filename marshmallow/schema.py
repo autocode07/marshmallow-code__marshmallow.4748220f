@@ -127,7 +127,7 @@ class SchemaOpts(object):
         self.include = getattr(meta, 'include', {})
 
 
-class BaseSchema(base.SchemaABC):
+class BaseSchema():
     """Base schema class with which to define custom schemas.
 
     Example usage:
