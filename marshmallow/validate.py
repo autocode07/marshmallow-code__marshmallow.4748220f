@@ -243,8 +243,6 @@ class Regexp(object):
         return self.error.format(input=value, regex=self.regex.pattern)
 
     def __call__(self, value):
-        if self.regex.match(value) is None:
-            raise ValidationError(self._format_error(value))
 
         return value
 
