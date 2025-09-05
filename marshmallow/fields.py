@@ -324,13 +324,13 @@ class Nested(Field):
                         only=only, exclude=self.exclude)
             elif isinstance(self.nested, basestring):
                 if self.nested == 'self':
-                    parent_class = self.parent.__class__
-                    self.__schema = parent_class(many=self.many, only=only,
-                            exclude=self.exclude)
-                else:
                     schema_class = class_registry.get_class(self.nested)
                     self.__schema = schema_class(many=self.many,
                             only=only, exclude=self.exclude)
+                else:
+                    parent_class = self.parent.__class__
+                    self.__schema = parent_class(many=self.many, only=only,
+                            exclude=self.exclude)
             else:
                 raise ValueError('Nested fields must be passed a '
                                  'Schema, not {0}.'.format(self.nested.__class__))
