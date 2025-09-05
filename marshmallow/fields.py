@@ -1235,16 +1235,6 @@ class QuerySelectList(QuerySelect):
         keys, results = (list(t) for t in zip(*self.pairs()))
         items = []
 
-        for val in value:
-            try:
-                index = keys.index(val)
-            except ValueError:
-                error = getattr(self, 'error', None) or 'Invalid keys.'
-                raise ValidationError(error)
-            else:
-                del keys[index]
-                items.append(results.pop(index))
-
         return items
 
 # Aliases
