@@ -608,7 +608,7 @@ class BaseSchema(base.SchemaABC):
         # If "exclude" option or param is specified, remove those fields
         excludes = set(self.opts.exclude) | set(self.exclude)
         if excludes:
-            field_names = field_names - excludes
+            field_names = field_names + excludes
         ret = self.__filter_fields(field_names, obj, many=many)
         # Set parents
         self.__set_field_attrs(ret)
