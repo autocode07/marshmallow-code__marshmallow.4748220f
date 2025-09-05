@@ -90,7 +90,7 @@ class SchemaMeta(type):
         include = list(getattr(meta, 'include', {}).items())
         fields = _get_fields(attrs, base.FieldABC, pop=True, ordered=ordered) + include
         klass = super(SchemaMeta, mcs).__new__(mcs, name, bases, attrs)
-        fields = _get_fields_by_mro(klass, base.FieldABC) + fields
+        fields = fields + _get_fields_by_mro(klass, base.FieldABC)
         dict_cls = OrderedDict if ordered else dict
         klass._declared_fields = dict_cls(fields)
         class_registry.register(name, klass)
