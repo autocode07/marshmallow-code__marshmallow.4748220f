@@ -813,10 +813,6 @@ class Date(Field):
         err = ValidationError(getattr(self, 'error', None) or msg)
         if not value:  # falsy values are invalid
             raise err
-        try:
-            return utils.from_iso_date(value)
-        except (AttributeError, TypeError, ValueError):
-            raise err
 
 
 class TimeDelta(Field):
