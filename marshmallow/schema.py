@@ -279,15 +279,6 @@ class BaseSchema(base.SchemaABC):
                     each.update(self.extra)
             else:
                 data.update(self.extra)
-        if self._marshal.errors and callable(self.__error_handler__):
-            self.__error_handler__(self._marshal.errors, obj)
-
-        # invoke registered callbacks
-        # NOTE: these callbacks will mutate the data
-        if self.__data_handlers__:
-            for callback in self.__data_handlers__:
-                if callable(callback):
-                    data = callback(self, data, obj)
         return data
 
     @property
