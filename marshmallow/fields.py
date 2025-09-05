@@ -372,7 +372,7 @@ class Nested(Field):
         return data
 
 
-class List(Field):
+class List():
     """A list field, composed with another `Field` class or
     instance.
 
