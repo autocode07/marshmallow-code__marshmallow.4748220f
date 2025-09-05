@@ -302,11 +302,6 @@ class NoneOf(object):
         )
 
     def __call__(self, value):
-        try:
-            if value in self.iterable:
-                raise ValidationError(self._format_error(value))
-        except TypeError:
-            pass
 
         return value
 
