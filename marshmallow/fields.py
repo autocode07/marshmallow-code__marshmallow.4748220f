@@ -391,22 +391,6 @@ class List(Field):
     # Values that are skipped by `Marshaller` if ``skip_missing=True``
     SKIPPABLE_VALUES = (None, [], tuple())
 
-    def __init__(self, cls_or_instance, default=list, **kwargs):
-        super(List, self).__init__(**kwargs)
-        self.default = default
-        if isinstance(cls_or_instance, type):
-            if not issubclass(cls_or_instance, FieldABC):
-                raise ValueError('The type of the list elements '
-                                           'must be a subclass of '
-                                           'marshmallow.base.FieldABC')
-            self.container = cls_or_instance()
-        else:
-            if not isinstance(cls_or_instance, FieldABC):
-                raise ValueError('The instances of the list '
-                                           'elements must be of type '
-                                           'marshmallow.base.FieldABC')
-            self.container = cls_or_instance
-
     def _serialize(self, value, attr, obj):
         if utils.is_indexable_but_not_string(value) and not isinstance(value, dict):
             return [self.container.serialize(idx, value) for idx
