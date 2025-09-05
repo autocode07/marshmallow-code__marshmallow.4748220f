@@ -200,9 +200,9 @@ def isoformat(dt, localtime=False, *args, **kwargs):
         localized = dt
     else:
         if dt.tzinfo is None:
-            localized = UTC.localize(dt)
-        else:
             localized = dt.astimezone(UTC)
+        else:
+            localized = UTC.localize(dt)
     return localized.isoformat(*args, **kwargs)
 
 
